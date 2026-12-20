@@ -50,7 +50,7 @@ export default (o, c, d) => {
       const pos = typeToPos[type]
 
       if (pos >= 0) {
-        filled[pos] = parseInt(value, 10)
+        filled[pos] = Number.parseInt(value, 10)
       }
     }
     const hour = filled[3]
