@@ -142,7 +142,7 @@ export default (o, c, d) => {
     }
     const localTs = d.utc(input, parseFormat).valueOf()
     if (Number.isNaN(localTs)) {
-      const ins = d(NaN)
+      const ins = d(Number.NaN)
       ins.$x.$timezone = timezone
       return ins
     }
