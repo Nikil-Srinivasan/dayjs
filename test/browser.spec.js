@@ -3,7 +3,7 @@
 // Checkout our unit test files in test/*.test.js
 describe('Install', function () {
   it('window.dayjs ', function () {
-    if (!window.dayjs) throw new Error('No window.dayjs')
+    expect(window.dayjs).toBeTruthy()
   })
 })
 
