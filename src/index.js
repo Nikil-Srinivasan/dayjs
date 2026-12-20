@@ -62,7 +62,7 @@ Utils.w = wrapper
 
 const parseDate = (cfg) => {
   const { date, utc } = cfg
-  if (date === null) return new Date(NaN) // null is invalid
+  if (date === null) return new Date(Number.NaN) // null is invalid
   if (Utils.u(date)) return new Date() // today
   if (date instanceof Date) return new Date(date)
   if (typeof date === 'string' && !/Z$/i.test(date)) {
