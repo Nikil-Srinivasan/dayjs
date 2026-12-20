@@ -277,13 +277,15 @@ describe('Years', () => {
 
 describe('prettyUnit', () => {
   const d = dayjs.duration(2, 's')
-  expect(d.toISOString()).toBe('PT2S')
-  expect(d.as('seconds')).toBe(2)
-  expect(d.get('s')).toBe(2)
-  expect(dayjs.duration({
-    M: 12,
-    m: 12
-  }).toISOString()).toBe('P12MT12M')
+  it('should produce correct ISO strings', () => {
+    expect(d.toISOString()).toBe('PT2S')
+    expect(d.as('seconds')).toBe(2)
+    expect(d.get('s')).toBe(2)
+    expect(dayjs.duration({
+      M: 12,
+      m: 12
+    }).toISOString()).toBe('P12MT12M')
+  })
 })
 
 describe('Format', () => {
