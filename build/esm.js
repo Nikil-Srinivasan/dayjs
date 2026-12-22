@@ -13,12 +13,12 @@ const localeTypePath = path.join(process.env.PWD, 'esm/locale', `index${typeFile
 (async () => {
   try {
     const readLocaleDir = await promisify(fs.readdir)(localeDir)
-    readLocaleDir.forEach(async (l) => {
+    await Promise.all(readLocaleDir.map(async (l) => {
       const filePath = path.join(localeDir, l)
       const readFile = await promisify(fs.readFile)(filePath, 'utf8')
       const result = readFile.replace("'dayjs'", "'../index'")
       await promisify(fs.writeFile)(filePath, result, 'utf8')
-    })
+    }))
 
     await promisify(ncp)('./types/', './esm')
 
@@ -27,7 +27,7 @@ const localeTypePath = path.join(process.env.PWD, 'esm/locale', `index${typeFile
     await promisify(fs.writeFile)(localeTypePath, localResult, 'utf8')
 
     const readPluginDir = await promisify(fs.readdir)(pluginDir)
-    readPluginDir.forEach(async (p) => {
+    await Promise.all(readPluginDir.map(async (p) => {
       if (p.includes(typeFileExt)) {
         const pluginName = p.replace(typeFileExt, '')
         const filePath = path.join(pluginDir, p)
@@ -37,7 +37,7 @@ const localeTypePath = path.join(process.env.PWD, 'esm/locale', `index${typeFile
         await promisify(fs.writeFile)(targetPath, result, 'utf8')
         await promisify(fs.unlink)(filePath)
       }
-    })
+    }))
   } catch (e) {
     console.error(e) // eslint-disable-line no-console
   }
