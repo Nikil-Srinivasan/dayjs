@@ -170,7 +170,7 @@ describe('Milliseconds', () => {
 })
 
 describe('Milliseconds', () => {
-  describe('Positive number', () => {
+  it('Positive number', () => {
     expect(dayjs.duration(500).milliseconds()).toBe(500)
     expect(dayjs.duration(1500).milliseconds()).toBe(500)
     expect(dayjs.duration(15000).milliseconds()).toBe(0)
@@ -179,7 +179,7 @@ describe('Milliseconds', () => {
     expect(dayjs.duration(15000).asMilliseconds()).toBe(15000)
   })
 
-  describe('Negative number', () => {
+  it('Negative number', () => {
     expect(dayjs.duration(-500).milliseconds()).toBe(-500)
     expect(dayjs.duration(-1500).milliseconds()).toBe(-500)
     expect(dayjs.duration(-15000).milliseconds()).toBe(0)
