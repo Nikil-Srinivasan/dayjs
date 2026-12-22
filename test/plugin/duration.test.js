@@ -215,7 +215,7 @@ test('Add duration', () => {
   expect(b.add(p).format('YYYY-MM-DD HH:mm:ss')).toBe('2024-03-02 01:01:01')
 })
 
-describe('Subtract', () => {
+test('Subtract', () => {
   const a = dayjs.duration(3, 'days')
   const b = dayjs.duration(2, 'days')
   expect(a.subtract(b).days()).toBe(1)
