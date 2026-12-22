@@ -267,18 +267,25 @@ describe('Days', () => {
 })
 
 describe('Weeks', () => {
-  expect(dayjs.duration(1000000000).weeks()).toBe(1)
-  expect(dayjs.duration(1000000000).asWeeks().toFixed(2)).toBe('1.65')
+  it('Week duration', () => {
+    expect(dayjs.duration(1000000000).weeks()).toBe(1)
+    expect(dayjs.duration(1000000000).asWeeks().toFixed(2)).toBe('1.65')
+  })
 })
 
 describe('Month', () => {
+    it('Month duration', () => {
   expect(dayjs.duration(10000000000).months()).toBe(3)
   expect(dayjs.duration({ months: 3 }).asMonths()).toBe(3)
 })
 
+})
+
 describe('Years', () => {
-  expect(dayjs.duration(100000000000).years()).toBe(3)
-  expect(dayjs.duration(100000000000).asYears().toFixed(2)).toBe('3.17')
+  it('Year duration', () => {
+    expect(dayjs.duration(100000000000).years()).toBe(3)
+    expect(dayjs.duration(100000000000).asYears().toFixed(2)).toBe('3.17')
+  })
 })
 
 describe('prettyUnit', () => {
