@@ -199,7 +199,7 @@ describe('Add', () => {
   })
 })
 
-describe('Add to a dayjs()', () => {
+test('Add to a dayjs()', () => {
   const a = dayjs()
   const b = dayjs.duration({ hours: 7, minutes: 10 })
   expect(a.add(b)).toEqual(a.add(7, 'hours').add(10, 'minutes'))
@@ -231,7 +231,7 @@ test('Subtract duration', () => {
   expect(b.subtract(p).format('YYYY-MM-DD HH:mm:ss')).toBe('2022-02-01 01:01:01')
 })
 
-describe('Seconds', () => {
+test('Seconds', () => {
   expect(dayjs.duration(500).seconds()).toBe(0)
   expect(dayjs.duration(1500).seconds()).toBe(1)
   expect(dayjs.duration(15000).seconds()).toBe(15)
