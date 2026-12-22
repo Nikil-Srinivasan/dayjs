@@ -243,7 +243,7 @@ describe('Seconds', () => {
 
 describe('Minutes', () => {
   expect(dayjs.duration(100000).minutes()).toBe(1)
-  expect(dayjs.duration(61000).minutes()).toBe(1) // 1 minute 1 second
+  it('minutes', () => { expect(dayjs.duration(61000).minutes()).toBe(1); });
   expect(dayjs.duration(100000).asMinutes().toFixed(2)).toBe('1.67')
 })
 
