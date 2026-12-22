@@ -237,8 +237,8 @@ describe('Seconds', () => {
   expect(dayjs.duration(15000).seconds()).toBe(15)
   expect(dayjs.duration(61000).seconds()).toBe(1) // 1 minute 1 second
   expect(dayjs.duration(500).asSeconds()).toBe(0.5)
-  expect(dayjs.duration(1500).asSeconds()).toBe(1.5)
-  expect(dayjs.duration(15000).asSeconds()).toBe(15)
+  test('asSeconds 1500 should be 1.5', () => { expect(dayjs.duration(1500).asSeconds()).toBe(1.5); })
+  test('asSeconds 15000 should be 15', () => { expect(dayjs.duration(15000).asSeconds()).toBe(15); })
 })
 
 describe('Minutes', () => {
