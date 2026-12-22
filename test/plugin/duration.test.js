@@ -248,8 +248,10 @@ describe('Minutes', () => {
 })
 
 describe('Hours', () => {
-  expect(dayjs.duration(10000000).hours()).toBe(2)
-  expect(dayjs.duration(10000000).asHours().toFixed(2)).toBe('2.78')
+  it('hours', () => {
+    expect(dayjs.duration(10000000).hours()).toBe(2)
+    expect(dayjs.duration(10000000).asHours().toFixed(2)).toBe('2.78')
+  })
 })
 
 describe('Days', () => {
