@@ -222,7 +222,9 @@ test('Add duration', () => {
 describe('Subtract', () => {
   const a = dayjs.duration(3, 'days')
   const b = dayjs.duration(2, 'days')
-  expect(a.subtract(b).days()).toBe(1)
+  it('Subtract durations', () => {
+    expect(a.subtract(b).days()).toBe(1)
+  })
 })
 
 test('Subtract duration', () => {
