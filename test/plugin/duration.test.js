@@ -200,9 +200,11 @@ describe('Add', () => {
 })
 
 describe('Add to a dayjs()', () => {
-  const a = dayjs()
-  const b = dayjs.duration({ hours: 7, minutes: 10 })
-  expect(a.add(b)).toEqual(a.add(7, 'hours').add(10, 'minutes'))
+  it('adds duration correctly', () => {
+    const a = dayjs()
+    const b = dayjs.duration({ hours: 7, minutes: 10 })
+    expect(a.add(b)).toEqual(a.add(7, 'hours').add(10, 'minutes'))
+  })
 })
 
 test('Add duration', () => {
