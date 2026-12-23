@@ -1,6 +1,6 @@
 // eslint-disable-next-line import/prefer-default-export
 export const t = format =>
-  format.replace(/\[[^\]]+]|(?:MMMM|MM|DD|dddd)/g, match => match.startsWith('[') ? match : match.slice(1))
+  format.replace(/\[[^\]]+]|(?:MMMM|MM|DD|dddd)/g, match => (match.startsWith('[') ? match : match.slice(1)))
 
 export const englishFormats = {
   LTS: 'h:mm:ss A',
