@@ -460,3 +460,7 @@ it('parse w, ww', () => {
   const format2 = 'YYYY-[w]ww'
   expect(dayjs(input2, format2).format(format1)).toBe(input2)
 })
+
+it('Parses an ordinal day followed by a month name', () => {
+  expect(dayjs('21st May 2024', 'Do MMMM YYYY', true).format('YYYY-MM-DD')).toBe('2024-05-21')
+})
