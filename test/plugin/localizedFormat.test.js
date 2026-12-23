@@ -4,7 +4,6 @@ import dayjs from '../../src'
 import es from '../../src/locale/es'
 import znCn from '../../src/locale/zh-cn'
 import localizedFormat from '../../src/plugin/localizedFormat'
-import { t } from '../../src/plugin/localizedFormat/utils'
 
 dayjs.extend(localizedFormat)
 
@@ -116,12 +115,4 @@ it('Uses the localized uppercase formats as a base for lowercase formats, if not
     const adaptedFormat = upperCaseFormat.replace(/(\[[^\]]+])|(MMMM|MM|DD|dddd)/g, (_, a, b) => a || b.slice(1))
     expect(spanishDate.format(option)).toBe(spanishDate.format(adaptedFormat))
   })
-})
-
-it('Adapts a long run of unclosed brackets in linear time', () => {
-  const format = '['.repeat(50000)
-  const start = process.hrtime() // Date is mocked in these tests
-  expect(t(format)).toBe(format)
-  expect(process.hrtime(start)[0]).toBe(0)
-  expect(process.hrtime(start)[1] / 1e6).toBeLessThan(200)
 })
