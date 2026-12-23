@@ -7,7 +7,7 @@ export default (o, c) => { // locale needed later
   proto.format = function (formatStr) {
     const yearBias = 543
     const str = formatStr || FORMAT_DEFAULT
-    const result = str.replace(/(\[[^\]]+])|B{2,4}/g, (match, a) => {
+    const result = str.replace(/(\[[^[\]]+])|B{2,4}/g, (match, a) => {
       const year = String(this.$y + yearBias)
       const args = match.length === 2 ? [year.slice(-2), 2] : [year, 4]
       return a || this.$utils().s(...args, '0')

@@ -139,3 +139,11 @@ it('Skips format strings inside brackets', () => {
   expect(dayjs().format('[X]')).toBe('X')
   expect(dayjs().format('[x]')).toBe('x')
 })
+
+it('Formats a long run of unclosed brackets in linear time', () => {
+  const format = '['.repeat(50000)
+  const start = process.hrtime() // Date is mocked in these tests
+  expect(dayjs().format(format)).toBe(format)
+  expect(process.hrtime(start)[0]).toBe(0)
+  expect(process.hrtime(start)[1] / 1e6).toBeLessThan(200)
+})
