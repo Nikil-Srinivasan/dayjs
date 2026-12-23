@@ -69,4 +69,4 @@ async function listLocaleJson(localeArr) {
   } catch (e) {
     console.error(e) // eslint-disable-line no-console
   }
-})().catch(console.error);
+})().catch(console.error)

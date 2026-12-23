@@ -158,36 +158,34 @@ describe('Clone', () => {
   })
 })
 
-describe('Milliseconds', () => {
-  it('returns correct milliseconds', () => {
-    expect(dayjs.duration(500).milliseconds()).toBe(500)
-    expect(dayjs.duration(1500).milliseconds()).toBe(500)
-    expect(dayjs.duration(15000).milliseconds()).toBe(0)
-    expect(dayjs.duration(500).asMilliseconds()).toBe(500)
-    expect(dayjs.duration(1500).asMilliseconds()).toBe(1500)
-    expect(dayjs.duration(15000).asMilliseconds()).toBe(15000)
-  })
+// [milliseconds given to dayjs.duration, method called on it, expected result]
+const positiveMilliseconds = [
+  [500, 'milliseconds', 500],
+  [1500, 'milliseconds', 500],
+  [15000, 'milliseconds', 0],
+  [500, 'asMilliseconds', 500],
+  [1500, 'asMilliseconds', 1500],
+  [15000, 'asMilliseconds', 15000]
+]
+const negativeMilliseconds = [
+  [-500, 'milliseconds', -500],
+  [-1500, 'milliseconds', -500],
+  [-15000, 'milliseconds', 0],
+  [-500, 'asMilliseconds', -500],
+  [-1500, 'asMilliseconds', -1500],
+  [-15000, 'asMilliseconds', -15000]
+]
+const expectDurations = cases => cases.forEach(([input, method, expected]) => {
+  expect(dayjs.duration(input)[method]()).toBe(expected)
 })
 
 describe('Milliseconds', () => {
-  it('Positive number', () => {
-    expect(dayjs.duration(500).milliseconds()).toBe(500)
-    expect(dayjs.duration(1500).milliseconds()).toBe(500)
-    expect(dayjs.duration(15000).milliseconds()).toBe(0)
-    expect(dayjs.duration(500).asMilliseconds()).toBe(500)
-    expect(dayjs.duration(1500).asMilliseconds()).toBe(1500)
-    expect(dayjs.duration(15000).asMilliseconds()).toBe(15000)
-  })
+  it('returns correct milliseconds', () => expectDurations(positiveMilliseconds))
+
+  it('Positive number', () => expectDurations(positiveMilliseconds))
 
   describe('Negative number', () => {
-    it('returns correct milliseconds', () => {
-      expect(dayjs.duration(-500).milliseconds()).toBe(-500)
-      expect(dayjs.duration(-1500).milliseconds()).toBe(-500)
-      expect(dayjs.duration(-15000).milliseconds()).toBe(0)
-      expect(dayjs.duration(-500).asMilliseconds()).toBe(-500)
-      expect(dayjs.duration(-1500).asMilliseconds()).toBe(-1500)
-      expect(dayjs.duration(-15000).asMilliseconds()).toBe(-15000)
-    })
+    it('returns correct milliseconds', () => expectDurations(negativeMilliseconds))
   })
 })
 
@@ -250,9 +248,9 @@ describe('Seconds', () => {
 })
 
 describe('Minutes', () => {
-  it('minutes of 100000ms', () => { expect(dayjs.duration(100000).minutes()).toBe(1) });
-  it('minutes', () => { expect(dayjs.duration(61000).minutes()).toBe(1); });
-  it('asMinutes', () => { expect(dayjs.duration(100000).asMinutes().toFixed(2)).toBe('1.67') });
+  it('minutes of 100000ms', () => { expect(dayjs.duration(100000).minutes()).toBe(1) })
+  it('minutes', () => { expect(dayjs.duration(61000).minutes()).toBe(1) })
+  it('asMinutes', () => { expect(dayjs.duration(100000).asMinutes().toFixed(2)).toBe('1.67') })
 })
 
 describe('Hours', () => {
@@ -282,11 +280,10 @@ describe('Weeks', () => {
 })
 
 describe('Month', () => {
-    it('Month duration', () => {
-  expect(dayjs.duration(10000000000).months()).toBe(3)
-  expect(dayjs.duration({ months: 3 }).asMonths()).toBe(3)
-})
-
+  it('Month duration', () => {
+    expect(dayjs.duration(10000000000).months()).toBe(3)
+    expect(dayjs.duration({ months: 3 }).asMonths()).toBe(3)
+  })
 })
 
 describe('Years', () => {
